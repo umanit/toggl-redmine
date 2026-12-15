@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Le fichier de log horodate désormais chaque message (date et heure)
+
+### Fixed
+
+- Prise en compte du commentaire personnalisé lors de la synchronisation
+
 ## [2.2.1] - 2026-07-22
 
 ### Fixed
