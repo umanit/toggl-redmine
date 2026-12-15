@@ -17,7 +17,7 @@
 
           src = ./frontend;
 
-          npmDepsHash = "sha256-iW4qAO2nmER73VQtwQ1U8er86xY0NtqcowH/Q9AJwa0=";
+          npmDepsHash = "sha256-fHdg+34SC4KFhZWZ7ijQrtHkswrYdYuHNN+avcRz7Fs=";
 
           npmBuildScript = "build";
 
@@ -34,7 +34,7 @@
 
           src = ./.;
 
-          vendorHash = "sha256-ggOBBYw3eL/nYm1mvlZkCSNvExCvayDFG2jYXAk7QOM=";
+          vendorHash = "sha256-mEeq6rc1B4B9cHQt9Kgcoi6Pm/CXqxsQ2Hza1lDddiY=";
 
           tags = [ "production" "webkit2_41" ];
 
