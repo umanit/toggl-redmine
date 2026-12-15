@@ -59,10 +59,24 @@ export default function Synchronize() {
   const handleEntrySync = (event) => {
     const id = parseInt(event.currentTarget.dataset.id, 10);
 
+    const checked = event.currentTarget.checked;
+
     setEntries(
-      entries.map(
+      (current) => current.map(
         (obj) => obj.Id === id
-          ? {...obj, Sync: event.currentTarget.checked}
+          ? {...obj, Sync: checked}
+          : obj
+      )
+    );
+  };
+  const handleEntryComment = (event) => {
+    const id = parseInt(event.currentTarget.dataset.id, 10);
+    const comment = event.currentTarget.value;
+
+    setEntries(
+      (current) => current.map(
+        (obj) => obj.Id === id
+          ? {...obj, Comment: comment}
           : obj
       )
     );
@@ -208,7 +222,7 @@ export default function Synchronize() {
                     {!IsRunning && 0 === DecimalDuration && <span className="small">Aucun temps !</span>}
                     {isSyncable &&
                       <Form.Control type="text" name="comment" id={commentId} defaultValue={Comment}
-                                    data-id={Id} size="sm" />
+                                    data-id={Id} size="sm" onInput={handleEntryComment} />
                     }
                     {!IsValid &&
                       <OverlayTrigger overlay={
