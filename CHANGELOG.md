@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- macOS : l’identifiant du bundle passe de `com.wails.toggl-redmine` à `fr.umanit.toggl-redmine`
+- macOS : l’installeur `.pkg` n’est plus publié avec les releases, seule l’archive `.app.zip` l’est
+
+### Fixed
+
+- macOS : la version affichée par l’application (`CFBundleShortVersionString`) suit désormais celle du tag, au lieu de
+  rester à 2.0.0
+
 ## [2.2.2] - 2026-12-15
 
 ### Changed
