@@ -19,6 +19,12 @@ jobs:
             -   uses: actions/checkout@v7
                 with:
                     submodules: recursive
+            -   name: Aligne la version de l'application sur le tag
+                shell: bash
+                run: |
+                    version="${GITHUB_REF_NAME#v}"
+                    jq --arg v "$version" '.info.productVersion = $v' wails.json > wails.json.tmp
+                    mv wails.json.tmp wails.json
             -   uses: The-Egg-Corp/wails-build-action@v2.1
                 with:
                     name: ${{ matrix.build.name }}
@@ -27,3 +33,10 @@ jobs:
                     go-version: '1.25'
                     nsis: false
                     sign: false
+                    package: false
+            -   uses: softprops/action-gh-release@v2
+                with:
+                    files: |
+                        build/bin/*.app.zip
+                        build/bin/toggl-redmine
+                    fail_on_unmatched_files: false
